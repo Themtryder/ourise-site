@@ -34,12 +34,7 @@ h1{font-size:clamp(36px,7vw,64px);line-height:1.04;font-weight:700;letter-spacin
 /* Real iPhone frames (Apple's iPhone 17 Pro bezel, mockup.py) */
 .device{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(255,255,255,.05))}
 .pair .device{max-width:250px;min-width:0}
-.device-video{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:540/1104;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
-.device-video video{position:absolute;left:5.33%;top:2.5%;width:89.33%;height:95%;object-fit:cover;border-radius:13% / 6%;background:#000}
-.device-video img{position:absolute;inset:0;width:100%;height:100%}
 
-/* Video */
-.demo{padding:24px 0 72px}
 
 /* Features */
 .features{padding:24px 0 40px}
@@ -50,8 +45,6 @@ h1{font-size:clamp(36px,7vw,64px);line-height:1.04;font-weight:700;letter-spacin
 .feature .tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
 
 .pair{display:flex;gap:16px;justify-content:center}
-.tag.center{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin:0 0 20px}
-.demo{border-top:1px solid #141414;padding-top:64px}
 
 /* Closing + footer */
 .closing{text-align:center;padding:72px 0 88px;border-top:1px solid #141414}
@@ -119,15 +112,6 @@ footer a{color:var(--muted);text-decoration:none}
   </div>
 </section>
 
-<section class="demo">
-  <div class="wrap">
-    <p class="tag center">See it in action</p>
-    <div class="device-video">
-      <video id="demo" src="assets/demo.mp4" poster="assets/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      <img src="assets/devices/frame.png" alt="" aria-hidden="true">
-    </div>
-  </div>
-</section>
 
 <section class="closing">
   <div class="wrap">
