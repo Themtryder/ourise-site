@@ -13,56 +13,79 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <style>
-:root{color-scheme:dark;--text:#F5F5F5;--muted:#9CA3AF;--dim:#6B7280;--line:#2A2A2A;--card:#0A0A0A;--silver:linear-gradient(180deg,#FFFFFF 0%,#C9CDD3 55%,#8B9096 100%)}
+:root{color-scheme:dark;--text:#F5F5F5;--muted:#9CA3AF;--dim:#7B828D;--line:#2A2A2A;--silver:linear-gradient(180deg,#FFFFFF 0%,#DADCE0 50%,#9DA1A8 100%)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#000;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#000;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-
-/* Hero */
-.hero{text-align:center;padding:72px 0 24px;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,255,255,.08),transparent 70%)}
-.hero .logo{width:120px;height:120px;border-radius:28px;display:block;margin:0 auto 28px;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(255,255,255,.06)}
-.kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
-h1{font-size:clamp(36px,7vw,64px);line-height:1.04;font-weight:700;letter-spacing:-1.5px;margin:0 auto 18px;max-width:760px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(16px,2.2vw,19px);line-height:1.55;color:var(--muted);max-width:560px;margin:0 auto 32px}
-.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:#F5F5F5;color:#000;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s}
+img{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:#F5F5F5;color:#000;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .3s}
+.cta:hover{box-shadow:0 0 44px rgba(255,255,255,.22)}
 .cta:active{transform:scale(.97)}
+.cta:focus-visible,footer a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:999px}
 .cta-note{display:block;margin-top:12px;font-size:13px;color:var(--dim)}
 
+/* Top of the page: the headline beside the two phones, as in Lucas's header picture */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:56px 0;background:radial-gradient(ellipse 62% 66% at 50% 44%,#2b2c2e 0%,#151617 46%,#000 100%)}
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:220px;background:linear-gradient(transparent,#000);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:40px}
+.hero-copy{text-align:center}
+.hero .logo{width:72px;height:72px;border-radius:17px;margin:0 auto 26px;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(255,255,255,.08)}
+h1{font-size:clamp(38px,4.7vw,60px);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0 0 20px;padding-bottom:.06em;text-wrap:balance;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:var(--muted);margin:0 0 32px}
+.hero-phones{perspective:1400px}
+.hero-phones img{width:100%;max-width:560px;height:auto;margin:0 auto}
 
-/* Real iPhone frames (Apple's iPhone 17 Pro bezel, mockup.py) */
-.device{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(255,255,255,.05))}
-.pair .device{max-width:250px;min-width:0}
+/* The sentence that lights up as you scroll */
+.say{padding:20vh 0 18vh}
+.say p{max-width:900px;margin:0 auto;text-align:center;font-size:clamp(28px,4.6vw,54px);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 
+/* Features: plain two columns; the script below turns them into the pinned phone */
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding:72px 0}
+.feature h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;font-weight:700;text-wrap:balance;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.feature p{font-size:18px;line-height:1.6;color:var(--muted);margin:0;max-width:440px}
+.feature .tag{font-size:14px;font-weight:600;color:var(--tint);margin:0 0 12px}
+.shot{perspective:1300px}
+.phone{position:relative;height:min(76vh,680px);margin:0 auto;aspect-ratio:800/1650}
+.phone img{width:100%;height:100%;object-fit:contain}
+.phone.two{aspect-ratio:1174/2021}
+.phone.two img{position:absolute;width:71.6%;height:auto}
+.phone.two .back{left:0;top:0;filter:brightness(.72)}
+.phone.two .front{right:0;bottom:0;filter:drop-shadow(-14px 18px 26px rgba(0,0,0,.85))}
 
-/* Features */
-.features{padding:24px 0 40px}
-.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding:56px 0;border-top:1px solid #141414}
-.feature:nth-child(even) .copy{order:2}
-.feature h2{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.8px;margin:0 0 14px;font-weight:700}
-.feature p{font-size:17px;line-height:1.6;color:var(--muted);margin:0;max-width:420px}
-.feature .tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
-
-.pair{display:flex;gap:16px;justify-content:center}
-
-/* Closing + footer */
-.closing{text-align:center;padding:72px 0 88px;border-top:1px solid #141414}
-.closing h2{font-size:clamp(28px,5vw,44px);letter-spacing:-1px;margin:0 0 24px;font-weight:700}
-footer{border-top:1px solid #141414;padding:32px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
+.closing{text-align:center;padding:24vh 0}
+.closing h2{font-size:clamp(38px,7vw,84px);line-height:1.04;letter-spacing:-.035em;margin:0 0 32px;font-weight:700;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+footer{border-top:1px solid #1a1a1a;padding:32px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:18px}
 footer a{color:var(--muted);text-decoration:none}
 
-@media (max-width:720px){
-  .hero{padding:48px 0 28px}
-  .hero .logo{width:96px;height:96px;border-radius:22px}
-  .feature{grid-template-columns:1fr;gap:28px;padding:44px 0;text-align:center}
-  .feature:nth-child(even) .copy{order:0}
-  .feature p{margin:0 auto}
-  .pair{gap:10px}
-  .pair .device{max-width:48%}
-  .device{max-width:270px}
+/* Pinned phone (wide screens, with motion): .stage holds every phone, the copy scrolls past */
+.stage{display:none}
+.pinned .features .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.pinned .stage{display:block;position:sticky;top:0;height:100vh;height:100svh;perspective:1500px;grid-column:2;grid-row:1}
+.pinned .list{grid-column:1;grid-row:1}
+.pinned .feature{display:flex;min-height:115vh;padding:0}
+.pinned .stage .phone{position:absolute;left:50%;top:50%;will-change:transform,opacity}
+.features{overflow-x:clip}
+.glow{position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.2;background:radial-gradient(circle,var(--g,#fff) 0%,transparent 62%)}
+.motion .hero-phones img,.motion .hero-copy{will-change:transform,opacity}
+.motion .hero-copy>*{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero-copy>:nth-child(2){animation-delay:.08s}.motion .hero-copy>:nth-child(3){animation-delay:.16s}.motion .hero-copy>:nth-child(n+4){animation-delay:.24s}
+.motion .hero-phones{animation:up 1.3s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(44px)}}
+
+@media (max-width:860px){
+  .hero{padding:40px 0 0}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-phones img{max-width:400px}
+  .say{padding:16vh 0 12vh}
+  .feature{grid-template-columns:1fr;gap:40px;padding:56px 0;text-align:center}
+  .feature p{margin:0 auto;font-size:17px}
+  .feature .tag{margin:0 auto 12px;font-size:14px}
+  .phone{height:auto;width:min(76vw,310px)}
+  .phone.two{width:min(88vw,370px)}
+  .closing{padding:18vh 0}
 }
 </style>
 </head>
@@ -70,45 +93,52 @@ footer a{color:var(--muted);text-decoration:none}
 
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="assets/icon.png" alt="Inpact app icon">
-    <p class="kicker">Inpact</p>
-    <h1>Build habits with your friends.</h1>
-    <p class="lead">Set a big goal, build the daily habits that get you there, and keep your streak alive with friends cheering you on.</p>
-    <a class="cta" href="https://testflight.apple.com/join/4BfTb8fp">Join the beta on iPhone</a><span class="cta-note">Free · via Apple TestFlight</span>
+    <div class="hero-copy">
+      <img class="logo" src="assets/icon.png" alt="Inpact app icon" width="72" height="72">
+      <h1>The newest form of self improvement</h1>
+      <p class="lead">Build habits with your friends.</p>
+      <a class="cta" href="https://testflight.apple.com/join/4BfTb8fp">Join the beta on iPhone</a><span class="cta-note">Free · via Apple TestFlight</span>
+    </div>
+    <div class="hero-phones"><img src="assets/phones/hero.webp" alt="Inpact on two iPhones: a profile with today's habits, and a month of progress" width="860" height="990" fetchpriority="high"></div>
   </div>
 </header>
 
+<section class="say">
+  <div class="wrap"><p>Set a big goal, build the daily habits that get you there, and keep your streak alive with friends cheering you on.</p></div>
+</section>
 
 <section class="features">
   <div class="wrap">
-    <article class="feature">
+    <div class="list">
+    <article class="feature" style="--tint:#4ade80">
       <div class="copy"><p class="tag">Daily habits</p><h2>Build habits that stick.</h2><p>Tick off the small things every day and watch your progress fill in. Priority habits stand out in gold, so you know what matters most.</p></div>
-      <div class="pair"><img class="device" src="assets/devices/home-todo.png" alt="Inpact Daily habits screen on an iPhone" loading="lazy" width="540" height="1104"><img class="device" src="assets/devices/home-done.png" alt="Inpact Daily habits screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone"><img src="assets/phones/home.webp" alt="Inpact Daily habits screen on an iPhone" width="800" height="1650"></div></div>
     </article>
-    <article class="feature">
+    <article class="feature" style="--tint:#7dd3fc">
       <div class="copy"><p class="tag">Schedule</p><h2>Plan your perfect day.</h2><p>Give your habits and to-dos a time and your day lines up hour by hour. Inpact reminds you when it is time.</p></div>
-      <div class="single"><img class="device" src="assets/devices/schedule.png" alt="Inpact Schedule screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone"><img src="assets/phones/schedule.webp" alt="Inpact Schedule screen on an iPhone" width="800" height="1650"></div></div>
     </article>
-    <article class="feature">
+    <article class="feature" style="--tint:#d9dce1">
       <div class="copy"><p class="tag">Goals</p><h2>Turn big goals into daily wins.</h2><p>Start with something big you are working towards, then add the daily habits that get you there.</p></div>
-      <div class="single"><img class="device" src="assets/devices/goal.png" alt="Inpact Goals screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone"><img src="assets/phones/goal.webp" alt="Inpact Goals screen on an iPhone" width="800" height="1650"></div></div>
     </article>
-    <article class="feature">
+    <article class="feature" style="--tint:#fb923c">
       <div class="copy"><p class="tag">Streaks</p><h2>Keep your streak alive.</h2><p>Every day you show up grows your streak, from Spark all the way to Eternal, and every habit keeps its own.</p></div>
-      <div class="single"><img class="device" src="assets/devices/streak.png" alt="Inpact Streaks screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone"><img src="assets/phones/streak.webp" alt="Inpact Streaks screen on an iPhone" width="800" height="1650"></div></div>
     </article>
-    <article class="feature">
+    <article class="feature" style="--tint:#4ade80">
       <div class="copy"><p class="tag">Friends</p><h2>Better with friends.</h2><p>Your friends see your rings fill up through the day and every habit streak you keep. Praise them, nudge them, chat, and climb the leaderboard together. You choose what each friend can see.</p></div>
-      <div class="single"><img class="device" src="assets/devices/friends.png" alt="Inpact Friends screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone two"><img class="back" src="assets/phones/home.webp" alt="" width="800" height="1650"><img class="front" src="assets/phones/friend.webp" alt="Inpact Friends screen on an iPhone" width="800" height="1650"></div></div>
     </article>
-    <article class="feature">
+    <article class="feature" style="--tint:#fcd34d">
       <div class="copy"><p class="tag">Stats</p><h2>See how far you have come.</h2><p>Your consistency, perfect days, a monthly calendar, and your most and least completed habits.</p></div>
-      <div class="single"><img class="device" src="assets/devices/stats.png" alt="Inpact Stats screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone"><img src="assets/phones/stats.webp" alt="Inpact Stats screen on an iPhone" width="800" height="1650"></div></div>
     </article>
-    <article class="feature">
+    <article class="feature" style="--tint:#4ade80">
       <div class="copy"><p class="tag">Weekly overview</p><h2>Your week, explained.</h2><p>Every week Inpact looks at how it went: what is working, what needs attention, and a plan for the week ahead. Optional, and only if you turn it on.</p></div>
-      <div class="single"><img class="device" src="assets/devices/overview.png" alt="Inpact Weekly overview screen on an iPhone" loading="lazy" width="540" height="1104"></div>
+      <div class="shot"><div class="phone"><img src="assets/phones/overview.webp" alt="Inpact Weekly overview screen on an iPhone" width="800" height="1650"></div></div>
     </article>
+    </div>
   </div>
 </section>
 
@@ -131,6 +161,102 @@ footer a{color:var(--muted);text-decoration:none}
     </nav>
   </div>
 </footer>
+
+<script>
+// Scroll effects (2026-12-29). Everything follows the scroll position, eased a
+// little so it glides; the scroll itself is never taken over. Without script,
+// or with Reduce Motion on, the page is the plain layout above.
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches) return;
+  const root = document.documentElement, $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const wide = matchMedia('(min-width: 861px) and (min-height: 520px)');
+  root.classList.add('motion');
+
+  const heroCopy = $('.hero-copy'), heroImg = $('.hero-phones img'), hero = $('.hero');
+  const say = $('.say p'), features = all('.feature'), phones = all('.phone'), homes = phones.map((p) => p.parentNode);
+  const closing = $('.closing h2'), stage = document.createElement('div');
+  say.innerHTML = say.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ');
+  const words = [...say.children];
+  stage.className = 'stage'; stage.innerHTML = '<div class="glow"></div>';
+  $('.list').after(stage);
+  const glow = stage.firstChild, tints = features.map((f) => getComputedStyle(f).getPropertyValue('--tint'));
+
+  // Page positions, measured once per layout so scrolling never forces one.
+  let m, vh;
+  const place = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; };
+  const measure = () => {
+    root.classList.toggle('pinned', wide.matches);
+    phones.forEach((p, i) => { const to = wide.matches ? stage : homes[i]; if (p.parentNode !== to) to.append(p); p.style.cssText = ''; });
+    features.forEach((f) => { f.firstElementChild.style.cssText = ''; });
+    closing.style.cssText = '';
+    vh = innerHeight;
+    m = { hero: place(hero), say: place(say), features: features.map(place), phones: homes.map(place), closing: place(closing) };
+  };
+
+  const draw = (y) => {
+    const h = clamp(y / m.hero.h);
+    heroCopy.style.transform = `translateY(${h * 90}px) scale(${1 - h * 0.08})`;
+    heroCopy.style.opacity = wide.matches ? 1 - clamp(h * 1.7) : 1 - clamp((y - m.hero.h * 0.3) / (m.hero.h * 0.3));
+    heroImg.style.transform = `translateY(${h * -70}px) rotateX(${h * 16}deg) rotateY(${h * -10}deg) scale(${1 + h * 0.07})`;
+
+    const lit = clamp((y + vh * 0.82 - m.say.top) / (vh * 0.5 + m.say.h)) * (words.length + 3);
+    words.forEach((w, i) => { w.style.opacity = 0.14 + 0.86 * clamp((lit - i) / 3); });
+
+    if (wide.matches) {
+      // Which feature is on screen, with a rest at each one.
+      const f = m.features, raw = clamp((y + vh / 2 - f[0].top - f[0].h / 2) / f[0].h, 0, f.length - 1);
+      const at = Math.floor(raw), p = at + smooth(clamp((raw - at - 0.24) / 0.52));
+      phones.forEach((el, i) => {
+        const d = i - p, a = Math.abs(d), front = el.querySelector('.front');
+        el.style.visibility = a < 1 ? 'visible' : 'hidden';
+        el.style.opacity = clamp(1.5 - a * 1.2);
+        el.style.zIndex = a < 0.5 ? 2 : 1;
+        el.style.transform = `translate(-50%,-50%) translateY(${d * 104}vh) translateZ(${-a * 240}px) rotateX(${d * -22}deg) rotateY(${d * -20 - 7 * (1 - a)}deg)`;
+        if (front) front.style.transform = `translate(${d * 60}px,${d * 90}px)`;
+      });
+      glow.style.setProperty('--g', tints[Math.round(p)]);
+      glow.style.opacity = 0.2 * (1 - Math.abs(p - Math.round(p)) * 1.8);
+      features.forEach((el, i) => {
+        const d = raw - i, c = el.firstElementChild;
+        c.style.opacity = clamp(1.5 - Math.abs(d) * 2.7);
+        c.style.transform = `translateY(${d * -40}px)`;
+      });
+    } else {
+      phones.forEach((el, i) => {
+        const s = m.phones[i], t = smooth(clamp((y + vh - s.top) / (vh * 0.62))), gone = clamp((y - s.top - s.h * 0.45) / (s.h * 0.6)), front = el.querySelector('.front');
+        el.style.transform = `translateY(${(1 - t) * 70 - gone * 30}px) rotateX(${(1 - t) * 30 - gone * 10}deg) scale(${0.84 + t * 0.16 - gone * 0.05})`;
+        el.style.opacity = clamp(t * 1.6);
+        if (front) front.style.transform = `translate(${(1 - t) * 46}px,${(1 - t) * 70}px)`;
+        const c = features[i].firstElementChild, k = smooth(clamp((y + vh * 0.96 - m.features[i].top) / (vh * 0.3)));
+        c.style.opacity = k; c.style.transform = `translateY(${(1 - k) * 36}px)`;
+      });
+    }
+    const c = smooth(clamp((y + vh - m.closing.top) / (vh * 0.55)));
+    closing.style.transform = `scale(${0.72 + c * 0.28})`; closing.style.opacity = c;
+  };
+
+  let now = scrollY, last = 0, raf = 0;
+  const tick = (t) => {
+    const dt = Math.min(64, t - last || 16); last = t;
+    now += (scrollY - now) * (1 - Math.exp(-dt / 85));
+    if (Math.abs(scrollY - now) < 0.3) now = scrollY;
+    draw(now);
+    raf = now === scrollY ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const relayout = () => { measure(); now = scrollY; draw(now); };
+  // A phone's address bar sliding away changes only the height: not a new layout.
+  let w = innerWidth;
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', () => { if (innerWidth !== w || wide.matches) { w = innerWidth; relayout(); } });
+  addEventListener('load', relayout);
+  calm.addEventListener('change', () => location.reload());
+  relayout();
+})();
+</script>
 
 </body>
 </html>
